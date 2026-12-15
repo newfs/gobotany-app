@@ -1,8 +1,9 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
 {% load mapping_tags %}
+{% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}Your Profile: PlantShare{% endblock %}
+{% block title %}Your Profile: {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="profile" class="plantshare profile"{% endblock %}
 

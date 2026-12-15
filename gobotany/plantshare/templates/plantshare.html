@@ -4,7 +4,7 @@
 {% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}PlantShare{% endblock %}
+{% block title %}{% share_section_name %}{% endblock %}
 
 {% block js_require %}
     require([
@@ -16,7 +16,7 @@
 {% block body_attributes %}id="plantshare" class="plantshare ask"{% endblock %}
 
 {% block main_content %}
-<h1>PlantShare</h1>
+<h1>{% share_section_full_name %}</h1>
 
 {% if user.is_authenticated %}
     <form id="find-people-form" method="get" action="{% url 'ps-find-people' %}">
@@ -92,8 +92,9 @@
         </div>
 
         <div class="sign-up-call box">
-            <h2>Sign up for PlantShare</h2>
-            <p>As a member of PlantShare, you will be able to:<p>
+            <h2>Sign up for {% share_section_name %}</h2>
+            <p>As a member of {% share_section_full_name %},
+                you will be able to:<p>
             <ul>
                 <li>Upload photos of plants to share with others</li>
                 <li>Create checklists of plants you want to keep track of</li>
@@ -130,7 +131,7 @@
             seen recently.</p>
 
             <p>You will see all recent sightings that others have marked for
-            public view or for a PlantShare group that you belong
+            public view or for a {% share_section_name %} group that you belong
             to. Rare and endangered plants will not be displayed.</p>
         
             <p class="full-link"><a

@@ -304,7 +304,7 @@ class DichotomousKeyPageIndex(BaseIndex, indexes.Indexable):
         return data
 
 
-# PlantShare pages
+# Share section pages
 
 class SightingPageIndex(BaseRealTimeIndex, indexes.Indexable):
     # Index

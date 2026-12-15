@@ -12,7 +12,7 @@ from gobotany import settings
 from gobotany.version import get_version
 from gobotany.core import models as core_models
 from gobotany.dkey import models as dkey_models
-from gobotany.plantshare import models as plantshare_models
+from gobotany.plantshare import models as share_models
 from gobotany.search import models as search_models
 from gobotany.site import models as site_models
 
@@ -41,7 +41,7 @@ def gobotany_version():
 def url(obj):
     """Return the canonical URL in Go Botany for the given object."""
 
-    # Core and PlantShare models.
+    # Core and Share section models.
 
     if isinstance(obj, core_models.Taxon):
         genus_slug = obj.genus_name().lower()
@@ -61,10 +61,10 @@ def url(obj):
         url = reverse('site-updates-date', args=())
         return url + '#' + slugify(obj.id)
 
-    if isinstance(obj, plantshare_models.Sighting):
+    if isinstance(obj, share_models.Sighting):
         return reverse('ps-sighting', args=(obj.id,))
 
-    if isinstance(obj, plantshare_models.Question):
+    if isinstance(obj, share_models.Question):
         year = obj.asked.year
         return '%s' % (reverse('ps-question-and-answer',
             args=(year, obj.id)))

@@ -1,3 +1,5 @@
+{% load plantshare_tags %}
+
 {% block section1 %}
     <h1>About Go Botany</h1>
 
@@ -73,7 +75,8 @@
             Foundation</a> to create customized floras, educational displays,
         and teaching tools.</li>
         <li>Share your ideas with other educators using 
-        <a href="{% url 'ps-main' %}">PlantShare</a> and posting
+        <a href="{% url 'ps-main' %}">{% share_section_name %}</a>
+        and posting
         to our <a href="{% url 'site-teaching' %}">Teaching</a> page.</li>
         <li>In 2012 and 2013, Native Plant Trust (then named New England
             Wild Flower Society) trained

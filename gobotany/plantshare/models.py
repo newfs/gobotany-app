@@ -24,12 +24,14 @@ from PIL.ExifTags import TAGS
 from storages.backends.s3boto3 import S3Boto3Storage
 
 from gobotany.plantshare.utils import restrictions
+from gobotany.settings import SHARE_SECTION_FULL_NAME
 
+# These choices are mostly used for Sightings and Profiles.
 VISIBILITY_CHOICES = (
     ('PUBLIC', 'Everyone: public'),
-    ('USERS', 'All PlantShare users'),
+    ('USERS', f'All {SHARE_SECTION_FULL_NAME} users'),
     #('GROUPS', 'Your Groups'),   # TODO: enable with Groups feature
-    ('PRIVATE', 'Only you and PlantShare staff'),
+    ('PRIVATE', f'Only you and {SHARE_SECTION_FULL_NAME} staff'),
 )
 
 PROFILE_VISIBILITY_CHOICES = VISIBILITY_CHOICES[1:]   # No 'public' profiles
@@ -55,7 +57,7 @@ DEFAULT_AVATAR_THUMB = urllib.parse.urljoin(settings.STATIC_URL,
     'images/icons/generic-avatar.png')
 
 
-# PlantShare models
+# Share section models
 
 class Location(models.Model):
     """A location as specified by a user in one of several valid ways."""

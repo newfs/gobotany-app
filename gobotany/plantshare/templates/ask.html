@@ -1,8 +1,8 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
-
+{% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}Ask the Botanist: PlantShare{% endblock %}
+{% block title %}Ask the Botanist: {% share_section_name %}{% endblock %}
 
 {% block js_require %}
     require([

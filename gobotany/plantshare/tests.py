@@ -1,4 +1,4 @@
-"""Basic PlantShare functional tests that do not require a browser."""
+"""Basic Share section functional tests that do not require a browser."""
 
 import json
 import os
@@ -17,6 +17,7 @@ from selenium.common.exceptions import NoSuchElementException
 from gobotany.core.models import (ConservationStatus, CommonName, Family,
     Genus, Synonym, Taxon)
 from gobotany.plantshare.models import Location
+from gobotany.settings import SHARE_SECTION_NAME, SHARE_SECTION_SLUG
 
 
 TEST_USERNAME = 'test'
@@ -29,11 +30,11 @@ def _setup_sample_data():
     user = User.objects.create_user(TEST_USERNAME, TEST_EMAIL,
         TEST_PASSWORD)
     # Add the test user to the "agreed to terms" group, so tests can
-    # run as if the user already accepted the PlantShare Terms.
+    # run as if the user already accepted the Share section terms.
     group.user_set.add(user)
 
 class PlantShareTests(TestCase):
-    PLANTSHARE_BASE = '/plantshare'
+    SHARE_BASE = f'/{SHARE_SECTION_SLUG}'
 
     @classmethod
     def setUpTestData(cls):
@@ -54,8 +55,8 @@ class PlantShareTests(TestCase):
 
     def _get_plantshare(self, url_path, log_in=False, username=TEST_USERNAME,
             password=TEST_PASSWORD):
-        """Get a PlantShare page."""
-        url = self.PLANTSHARE_BASE + url_path
+        """Get a Share section page."""
+        url = self.SHARE_BASE + url_path
         client = None
         if log_in:
             client = Client()
@@ -82,34 +83,34 @@ class PlantShareTests(TestCase):
 
     ### TESTS ###
 
-    # PlantShare main page
+    # Share section main page
 
     MAIN_URL = '/'
 
     def test_main_page_title(self):
         page_title = self._page_title(self.MAIN_URL)
-        self.assertTrue(page_title.find('PlantShare:') > -1)
+        self.assertTrue(page_title.find(f'{SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_main_page_main_heading(self):
         page_heading = self._page_heading(self.MAIN_URL)
-        self.assertTrue(page_heading.find('PlantShare') > -1)
+        self.assertTrue(page_heading.find(f'{SHARE_SECTION_NAME}') > -1)
 
-    # PlantShare main page: when user is logged out
+    # Share section main page: when user is logged out
 
     def test_main_page_logged_out_has_signup_nav_link(self):
         response = self._get_plantshare(self.MAIN_URL)
         signup_link = self.css(response, 'nav .signup a')
         signup_link_text = str(etree.tostring(signup_link[0]))
         self.assertTrue(signup_link_text.find(
-            'Sign Up for PlantShare') > -1)
+            f'Sign Up for {SHARE_SECTION_NAME}') > -1)
 
     def test_main_page_logged_out_has_signup_call_to_action(self):
         response = self._get_plantshare(self.MAIN_URL)
         signup_heading = self.css(response, '.sign-up-call h2')
         signup_heading_text = str(etree.tostring(signup_heading[0]))
         self.assertTrue(signup_heading_text.find(
-            'Sign up for PlantShare') > -1)
+            f'Sign up for {SHARE_SECTION_NAME}') > -1)
 
     def test_main_page_logged_out_has_login_form(self):
         response = self._get_plantshare(self.MAIN_URL)
@@ -127,7 +128,7 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.MAIN_URL)
         self.assertFalse(self.css(response, 'nav .logout a'))
 
-    # PlantShare main page: when user is logged in
+    # Share section main page: when user is logged in
 
     def test_main_page_logged_in_has_profile_box(self):
         response = self._get_plantshare(self.MAIN_URL, log_in=True)
@@ -151,7 +152,8 @@ class PlantShareTests(TestCase):
     def test_main_page_logged_in_omits_signup_nav_item(self):
         response = self._get_plantshare(self.MAIN_URL, log_in=True)
         decoded_html = response.content.decode('utf-8')
-        self.assertTrue(decoded_html.find('Sign Up For Plantshare') == -1)
+        self.assertTrue(decoded_html.find(
+            f'Sign Up For {SHARE_SECTION_NAME}') == -1)
 
     def test_main_page_logged_in_omits_signup_call_to_action(self):
         response = self._get_plantshare(self.MAIN_URL, log_in=True)
@@ -163,13 +165,14 @@ class PlantShareTests(TestCase):
 
     # Log In page: used only for login errors or when users attempt to
     # visit a URL that requires login. The usual place to log in is the
-    # form in the sidebthe PlantShare main page.
+    # form in the side of the Share section main page.
 
     LOG_IN_URL = '/accounts/login/'
 
     def test_login_page_title(self):
         page_title = self._page_title(self.LOG_IN_URL)
-        self.assertTrue(page_title.find('Log In: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Log In: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_login_page_main_heading(self):
@@ -180,7 +183,7 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.LOG_IN_URL, log_in=True)
         link = self.css(response, 'nav .plantshare a')
         link_text = str(etree.tostring(link[0]))
-        self.assertTrue(link_text.find('PlantShare') > -1)
+        self.assertTrue(link_text.find(f'{SHARE_SECTION_NAME}') > -1)
 
     def test_login_page_has_minimal_navigation(self):
         response = self._get_plantshare(self.LOG_IN_URL)
@@ -190,15 +193,15 @@ class PlantShareTests(TestCase):
     def test_login_page_has_message_requesting_login_to_continue(self):
         # Get a page requiring login.
         response = self._get_plantshare(
-            '/accounts/login/?next=/plantshare/profile/')
+            f'/accounts/login/?next=/{SHARE_SECTION_SLUG}/profile/')
         message = self.css(response, 'h1 + p')
         message_text = str(etree.tostring(message[0]))
         self.assertTrue(message_text.find('Please log in to continue.') > -1)
 
     def test_login_page_occurs_upon_bad_login(self):
         response = self._get_plantshare(
-            '/accounts/login/?next=/plantshare/profile/', log_in=True,
-            username='nobody', password='nothing')
+            f'/accounts/login/?next=/{SHARE_SECTION_SLUG}/profile/',
+            log_in=True, username='nobody', password='nothing')
         heading = self.css(response, 'h1')
         heading_text = str(etree.tostring(heading[0]))
         self.assertTrue(heading_text.find('Log In') > -1)
@@ -209,7 +212,8 @@ class PlantShareTests(TestCase):
 
     def test_log_out_page_title(self):
         page_title = self._page_title(self.LOG_OUT_URL)
-        self.assertTrue(page_title.find('Logged Out: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Logged Out: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_log_out_page_main_heading(self):
@@ -220,33 +224,37 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.LOG_OUT_URL)
         plantshare_link = self.css(response, 'nav .plantshare a')
         plantshare_link_text = str(etree.tostring(plantshare_link[0]))
-        self.assertTrue(plantshare_link_text.find('PlantShare') > -1)
+        self.assertTrue(plantshare_link_text.find(
+            f'{SHARE_SECTION_NAME}') > -1)
 
     def test_log_out_page_has_basic_navigation(self):
-        # The Logged Out page should show the basic PlantShare
+        # The Logged Out page should show the basic Share section
         # navigation elements that appear when a user is logged out.
         response = self._get_plantshare(self.LOG_OUT_URL)
         navigation_items = self.css(response, '#sidebar nav li')
         self.assertEqual(len(navigation_items), 5)
 
-    # Sign Up for PlantShare page
+    # Sign Up for Share section page
 
     SIGNUP_FORM_URL = '/accounts/register/'
 
     def test_signup_page_title(self):
         page_title = self._page_title(self.SIGNUP_FORM_URL)
-        self.assertTrue(page_title.find('Sign Up for PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            'Sign Up for {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_signup_page_main_heading(self):
         page_heading = self._page_heading(self.SIGNUP_FORM_URL)
-        self.assertTrue(page_heading.find('Sign Up for PlantShare') > -1)
+        self.assertTrue(page_heading.find(
+            'Sign Up for {SHARE_SECTION_NAME}') > -1)
 
     def test_signup_page_has_plantshare_nav_item(self):
         response = self._get_plantshare(self.SIGNUP_FORM_URL)
         plantshare_link = self.css(response, 'nav .plantshare a')
         plantshare_link_text = str(etree.tostring(plantshare_link[0]))
-        self.assertTrue(plantshare_link_text.find('PlantShare') > -1)
+        self.assertTrue(plantshare_link_text.find(
+            f'{SHARE_SECTION_NAME}') > -1)
 
     def test_signup_page_has_minimal_navigation(self):
         response = self._get_plantshare(self.SIGNUP_FORM_URL)
@@ -256,7 +264,7 @@ class PlantShareTests(TestCase):
     # Ensure that the replacement for ReCaptcha—a visually-hidden URL field
     # that should be empty—fails with an error if it has any text.
     def test_sign_up_with_text_in_hidden_url_field_fails(self):
-        form_submit_url = self.PLANTSHARE_BASE + self.SIGNUP_FORM_URL
+        form_submit_url = self.SHARE_BASE + self.SIGNUP_FORM_URL
         client = Client()
         response = client.post(form_submit_url, {'username': 'test2',
             'email': 'test2@test2.net', 'password1': 'testpass2',
@@ -270,7 +278,8 @@ class PlantShareTests(TestCase):
 
     def test_registration_complete_page_title(self):
         page_title = self._page_title(self.REG_COMPLETE_URL)
-        self.assertTrue(page_title.find('Sign Up Complete: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Sign Up Complete: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_registration_complete_page_main_heading(self):
@@ -281,7 +290,8 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.REG_COMPLETE_URL)
         plantshare_link = self.css(response, 'nav .plantshare a')
         plantshare_link_text = str(etree.tostring(plantshare_link[0]))
-        self.assertTrue(plantshare_link_text.find('PlantShare') > -1)
+        self.assertTrue(plantshare_link_text.find(
+            f'{SHARE_SECTION_NAME}') > -1)
 
     def test_registration_complete_page_has_minimal_navigation(self):
         response = self._get_plantshare(self.REG_COMPLETE_URL)
@@ -294,7 +304,8 @@ class PlantShareTests(TestCase):
 
     def test_activation_complete_page_title(self):
         page_title = self._page_title(self.ACTIVATION_COMPLETE_URL)
-        self.assertTrue(page_title.find('Activation Complete: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Activation Complete: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_activation_complete_page_main_heading(self):
@@ -305,7 +316,8 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.ACTIVATION_COMPLETE_URL)
         plantshare_link = self.css(response, 'nav .plantshare a')
         plantshare_link_text = str(etree.tostring(plantshare_link[0]))
-        self.assertTrue(plantshare_link_text.find('PlantShare') > -1)
+        self.assertTrue(plantshare_link_text.find(
+            f'{SHARE_SECTION_NAME}') > -1)
 
     def test_activation_complete_page_has_minimal_navigation(self):
         response = self._get_plantshare(self.ACTIVATION_COMPLETE_URL)
@@ -318,14 +330,16 @@ class PlantShareTests(TestCase):
 
     def test_new_sighting_form_page_requires_login(self):
         response = self._get_plantshare(
-            '/accounts/login/?next=/plantshare/sightings/new/', log_in=False)
+            f'/accounts/login/?next=/{SHARE_SECTION_SLUG}/sightings/new/',
+            log_in=False)
         heading = self.css(response, 'h1')
         heading_text = str(etree.tostring(heading[0]))
         self.assertTrue(heading_text.find('Log In') > -1)
 
     def test_new_sighting_form_page_title(self):
         page_title = self._page_title(self.NEW_SIGHTING_URL, log_in=True)
-        self.assertTrue(page_title.find('Post a Sighting: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Post a Sighting: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_new_sighting_form_page_main_heading(self):
@@ -336,7 +350,8 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.NEW_SIGHTING_URL, log_in=True)
         plantshare_link = self.css(response, 'nav .plantshare a')
         plantshare_link_text = str(etree.tostring(plantshare_link[0]))
-        self.assertTrue(plantshare_link_text.find('PlantShare') > -1)
+        self.assertTrue(plantshare_link_text.find(
+            f'{SHARE_SECTION_NAME}') > -1)
 
     def test_new_sighting_form_page_has_post_a_sighting_nav_item(self):
         response = self._get_plantshare(self.NEW_SIGHTING_URL, log_in=True)
@@ -361,7 +376,7 @@ class PlantShareTests(TestCase):
 
     def test_new_sighting_done_page_requires_login(self):
         response = self._get_plantshare(
-            '/accounts/login/?next=/plantshare/sightings/new/done/',
+            f'/accounts/login/?next=/{SHARE_SECTION_SLUG}/sightings/new/done/',
             log_in=False)
         heading = self.css(response, 'h1')
         heading_text = str(etree.tostring(heading[0]))
@@ -369,7 +384,8 @@ class PlantShareTests(TestCase):
 
     def test_new_sighting_done_page_title(self):
         page_title = self._page_title(self.NEW_SIGHTING_DONE_URL, log_in=True)
-        self.assertTrue(page_title.find('Sighting Posted: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Sighting Posted: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_new_sighting_done_page_main_heading(self):
@@ -382,7 +398,7 @@ class PlantShareTests(TestCase):
             log_in=True)
         nav_item = self.css(response, 'nav .plantshare a')
         nav_item_text = str(etree.tostring(nav_item[0]))
-        self.assertTrue(nav_item_text.find('PlantShare') > -1)
+        self.assertTrue(nav_item_text.find(f'{SHARE_SECTION_NAME}') > -1)
 
     def test_new_sighting_done_page_has_post_a_sighting_nav_item(self):
         response = self._get_plantshare(self.NEW_SIGHTING_DONE_URL,
@@ -410,14 +426,16 @@ class PlantShareTests(TestCase):
 
     def test_profile_page_requires_login(self):
         response = self._get_plantshare(
-            '/accounts/login/?next=/plantshare/profile/', log_in=False)
+            f'/accounts/login/?next=/{SHARE_SECTION_SLUG}/profile/',
+            log_in=False)
         heading = self.css(response, 'h1')
         heading_text = str(etree.tostring(heading[0]))
         self.assertTrue(heading_text.find('Log In') > 1)
 
     def test_profile_page_title(self):
         page_title = self._page_title(self.YOUR_PROFILE_URL, log_in=True)
-        self.assertTrue(page_title.find('Your Profile: PlantShare:') > -1)
+        self.assertTrue(page_title.find(
+            f'Your Profile: {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_profile_page_main_heading(self):
@@ -428,7 +446,7 @@ class PlantShareTests(TestCase):
         response = self._get_plantshare(self.YOUR_PROFILE_URL, log_in=True)
         nav_item = self.css(response, 'nav .plantshare a')
         nav_item_text = str(etree.tostring(nav_item[0]))
-        self.assertTrue(nav_item_text.find('PlantShare') > -1)
+        self.assertTrue(nav_item_text.find(f'{SHARE_SECTION_NAME}') > -1)
 
     def test_profile_page_has_post_a_sighting_nav_item(self):
         response = self._get_plantshare(self.YOUR_PROFILE_URL, log_in=True)
@@ -512,7 +530,7 @@ class LocationModelTests(TestCase):
 
 class SightingsRestrictionsTests(TestCase):
 
-    URL_BASE = '/plantshare/api/restrictions/?'
+    URL_BASE = f'/{SHARE_SECTION_SLUG}/api/restrictions/?'
 
     TEST_USERNAME = 'test'
     TEST_EMAIL = 'test@test.com'
@@ -526,7 +544,7 @@ class SightingsRestrictionsTests(TestCase):
             self.TEST_USERNAME, self.TEST_EMAIL, self.TEST_PASSWORD)
 
         # Add the test user to the "agreed to terms" group, so tests can
-        # run as if the user already accepted the PlantShare Terms.
+        # run as if the user already accepted the Share section terms.
         self.group.user_set.add(self.user)
 
         # Set up test data.

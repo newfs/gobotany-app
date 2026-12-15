@@ -1,3 +1,4 @@
+{% load plantshare_tags %}
 {% load simplekey_extras %}
 
     <div id="content" class="content">
@@ -34,13 +35,13 @@
 
             {% block section_introductions %}
             <div class="three-col">
-                <h2>PlantShare</h2>
+                <h2>{% share_section_name %}</h2>
                 <p>Join our online community of plant enthusiasts.
                 Share your plant sightings, get help with plant identification,
                 collaborate on field surveys, and develop checklists of plants
                 for particular sites you are exploring.</p>
                 <a class="action-link caps"
-                    href="{% url 'ps-main' %}">PlantShare</a>
+                    href="{% url 'ps-main' %}">{% share_section_name %}</a>
             </div>
             <div class="three-col">
                 <h2>Advanced ID tools</h2>

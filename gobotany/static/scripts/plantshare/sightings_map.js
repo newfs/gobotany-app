@@ -1,4 +1,4 @@
-/* Map for plant sightings in PlantShare.
+/* Map for plant sightings in the Share section.
  *
  * Note:
  * The map requires that this be set up at onload, not at jQuery ready. */
@@ -15,6 +15,14 @@ define([
 
         this.cookie_names = cookie_names;
         this.MAX_INFO_DESC_LENGTH = 70;
+
+        // Save the base of the Share section URL paths
+        let pathBase = '';
+        let urlPath = window.location.pathname.split("/");
+        if (urlPath && urlPath.length > 0) {
+            pathBase = urlPath[1];
+        }
+        this.shareBase = '/' + pathBase;
 
         return this;
     };
@@ -71,8 +79,8 @@ define([
             }
             html += description;
         }
-        var more_link = ' <a href="/plantshare/sightings/' + sighting.id +
-            '/">more</a>'; 
+        var more_link = ' <a href="' + this.shareBase + '/sightings/' +
+            sighting.id + '/">more</a>'; 
         if (sighting.id !== undefined) {
             if (sighting.description.length > 0) {
                 html += more_link;
@@ -98,7 +106,7 @@ define([
 
     SightingsMap.prototype.show_sightings = function (plant_name) {
         // Get sightings data from the server and show them on the map.
-        var url = '/plantshare/api/sightings/'
+        var url = this.shareBase + '/api/sightings/'
 
         // If the plant_name is undefined or null, will leave off the
         // plant parameter and show recent sightings. If the plant name
@@ -155,7 +163,8 @@ define([
     SightingsMap.prototype.show_sighting = function (sighting_id,
             cookie_names) {
         // Show a single recent sighting on the map.
-        var url = '/plantshare/api/sightings/?id=' + sighting_id;
+        var url = this.shareBase + '/api/sightings/?id=' + sighting_id;
+
         $.ajax({
             url: url,
             context: this

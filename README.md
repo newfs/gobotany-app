@@ -255,3 +255,13 @@ reload the page.
 ## Dichotomous Key
 
 [Updating the Dichotomous Key](docs/DKEY.md)
+
+--
+
+## Share section name
+
+The name of the Share section of the site is configurable. Name strings
+for use in UI labels and URL paths are located in settings.py (settings
+starting with SHARE_SECTION_) and a few navigation templates
+(_primary_navigation.html, _footer_primary_navigation.html,
+_plantshare_home_nav_item.html).

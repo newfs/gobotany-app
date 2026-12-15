@@ -1,9 +1,11 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
 {% load gobotany_tags %}
 {% load mapping_tags %}
+{% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}Plant Checklist: {{ checklist.name }}: PlantShare{% endblock %}
+{% block title %}Plant Checklist: {{ checklist.name }}:
+    {% share_section_name %}{% endblock %}
 
 {% block js_require %}
     require(['util/suggester_init', 'plantshare/plantshare']);

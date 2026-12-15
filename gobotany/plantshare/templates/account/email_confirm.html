@@ -1,6 +1,8 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
-{% block title %}Email Address Confirmation: PlantShare{% endblock %}
+{% block title %}Email Address
+    Confirmation: {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="confirm-email"
     class="plantshare confirm-email"{% endblock %}
@@ -10,7 +12,7 @@
 {% if email_address %}
     <h1>Email Address Confirmed</h1>
     <p>You have confirmed that {{ email_address.email }} is your new email
-    address for PlantShare.</p>
+    address for {% share_section_full_name %}.</p>
     {% else %}
     <h1>Email Address Confirmation Failed</h1>
     <p>Invalid confirmation key.</p>

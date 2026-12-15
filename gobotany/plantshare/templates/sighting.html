@@ -5,7 +5,7 @@
 {% load simplekey_extras %}
 
 {% block title %}Sighting: {{ sighting.identification }} at
-    {{ sighting.location|capfirst }}: PlantShare{% endblock %}
+    {{ sighting.location|capfirst }}: {% share_section_name %}{% endblock %}
 
 {% block js_require %}
     require([
@@ -21,7 +21,7 @@
 <div id="breadcrumb">
     <ul>
         <li class="label nogloss">You are here:</li>
-        <li class="nogloss"><a href="{% url 'ps-main' %}">PlantShare</a></li>
+        <li class="nogloss"><a href="{% url 'ps-main' %}">{% share_section_name %}</a></li>
         <li class="nogloss"><a href="{% url 'ps-sightings' %}">Recent Sightings</a></li>
         <li class="nogloss">
         <a href="{% url 'ps-sightings-by-year' sighting.year %}">{{ sighting.year }}</a>

@@ -1,7 +1,9 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
 {% load simplekey_extras %}
+{% load plantshare_tags %}
 
-{% block title %}Screen Image Uploads: Staff Only: PlantShare{% endblock %}
+{% block title %}Screen Image Uploads: Staff Only:
+    {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="screen-images" class="plantshare screen-images"{% endblock %}
 
@@ -10,7 +12,8 @@
 
 <div class="box">
     <h2>Image Screening</h2>
-    <p>Images uploaded by PlantShare users must be screened before they will
+    <p>Images uploaded by {% share_section_name %} users must be screened
+    before they will
     appear publicly or be shared with other users.  Please select images
     which do not contain inappropriate or copyrighted material, and check
     "Approve" to approve the images for public display. Images left unchecked

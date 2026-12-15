@@ -1,4 +1,4 @@
-/* PlantShare */
+/* Share section */
 
 $form-field-padding: 5px;
 $form-field-width: 353px;
@@ -19,7 +19,7 @@ $avatar-image-width: 169px;
 @mixin hide-default-shadowbox-close {
     /* Hide the usual default Shadowbox close button. This is used for
      * some dialogs that have their own interior close button, such as
-     * is seen on various PlantShare dialogs. */
+     * is seen on various Share section dialogs. */
     #sb-nav-close {
         display: none;
     }
@@ -226,7 +226,7 @@ body.plantshare#terms-of-agreement {
     }
 }
 
-body.plantshare#plantshare {   /* styles for the PlantShare main page */
+body.plantshare#plantshare {   /* styles for the Share section main page */
     h1 {
         float: left;
     }
@@ -1524,7 +1524,7 @@ body.plantshare.screen-images {
 }
 
 
-/* Begin media queries styles for PlantShare. */
+/* Begin media queries styles for Share section. */
 
 /* Portrait-orientation styles */
 @media only screen and (max-width: 400px) {
@@ -1873,4 +1873,4 @@ body.plantshare.screen-images {
     }
 }
 
-/* End media queries styles for PlantShare */
+/* End media queries styles for Share section */

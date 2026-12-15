@@ -1,8 +1,10 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
-{% block title %}Sign Up Complete: PlantShare{% endblock %}
+{% block title %}Sign Up Complete: {% share_section_name %}{% endblock %}
 
-{% block body_attributes %}id="complete" class="plantshare complete"{% endblock %}
+{% block body_attributes %}id="complete"
+    class="plantshare complete"{% endblock %}
 
 {% block js_require %}
     require(['plantshare/registration_complete']);
@@ -11,10 +13,10 @@
 {% block main_content %}
 <h1>Sign Up Complete</h1>
 
-<p>Thank you for signing up for PlantShare!</p>
+<p>Thank you for signing up for {% share_section_name %}!</p>
 
 <p>You should receive an email shortly. Click the link in it
-to activate your PlantShare account.</p>
+to activate your {% share_section_name %} account.</p>
 {% endblock %}
 
 {% block sidebar_content %}

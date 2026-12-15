@@ -1,6 +1,7 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
-{% block title %}Sighting Posted: PlantShare{% endblock %}
+{% block title %}Sighting Posted: {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="edit-sighting-done"
     class="plantshare edit-sighting-done"{% endblock %}

@@ -1,4 +1,5 @@
 {% load mapping_tags %}
+{% load plantshare_tags %}
 <!doctype html>
 <html>
     <head>
@@ -46,7 +47,7 @@
 
         <p>This is a page for testing map APIs and controls. It is also
         for working out default coordinate centers and zoom levels
-        for PlantShare maps.</p>
+        for {% share_section_full_name %} maps.</p>
 
         <p><b>Overlay test:</b> <a id="overlay-test-link"
             href="#">Show overlay</a></p>
@@ -83,7 +84,7 @@
             {% sightings_map latitude=latitude longitude=longitude center_title="Rumford, Maine" height="480px" width="360px" zoom="6" id="new-england-map" %}
         {% endwith %}
 
-        <h3>Sightings map (mini) for PlantShare main page</h3>
+        <h3>Sightings map (mini) for {% share_section_name %} main page</h3>
 
         <p>Acer saccharum</p>
 

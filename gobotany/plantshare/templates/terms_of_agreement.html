@@ -1,7 +1,8 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
 {% load plantshare_tags %}
 
-{% block title %}PlantShare Terms of Agreement: PlantShare{% endblock %}
+{% block title %}{% share_section_full_name %} Terms of Agreement:
+    {% share_section_name %}{% endblock %}
 
 {% block js_require %}
     require([
@@ -13,10 +14,10 @@
     class="plantshare terms-of-agreement"{% endblock %}
 
 {% block main_content %}
-    <h1>PlantShare Terms of Agreement</h1>
+    <h1>{% share_section_name %} Terms of Agreement</h1>
     <ul>
         <li>Welcome, {% user_first_name user %}!
-        To use PlantShare, you must agree to the terms below.</li>
+        To use {% share_section_full_name %}, you must agree to the terms below.</li>
         <li>Check the box next to each section to agree to it.</li>
         <li>Then press "I Agree" to confirm that you agree to all
         terms.</li>
@@ -30,7 +31,7 @@
                  lines long when viewed in a browser. -->
             <input type="checkbox" id="box1" name="terms" value="terms1">
             <label for="box1">
-                You agree to be a good PlantShare citizen,
+                You agree to be a good {% share_section_full_name %} citizen,
                 acting in a respectful and courteous manner toward others.
                 Bullying, spamming, posting rude content, or other abusive
                 behavior is strictly forbidden.

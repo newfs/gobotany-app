@@ -4,7 +4,8 @@
 {% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}Manage Your Sightings: PlantShare{% endblock %}
+{% block title %}Manage Your Sightings:
+    {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="manage-sightings"
     class="plantshare manage-sightings"{% endblock %}

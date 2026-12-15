@@ -2,7 +2,8 @@
 {% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}Find People: PlantShare{% endblock %}
+{% block title %}Find People:
+    {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="find-people"
     class="plantshare find-people"{% endblock %}
@@ -75,7 +76,8 @@
                 <p>No matches found.</p>
             {% endif %}
         {% else %}
-            <p>Find your friends and colleagues who use PlantShare.</p>
+            <p>Find your friends and colleagues who use
+                {% share_section_full_name %}.</p>
         {% endif %}
     {% endif %}
 

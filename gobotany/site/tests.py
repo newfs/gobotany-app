@@ -15,6 +15,7 @@ from gobotany.core import models as core_models
 from gobotany.dkey import models as dkey_models
 from gobotany.plantshare import models as plantshare_models
 from gobotany.search import models as search_models
+from gobotany.settings import SHARE_SECTION_SLUG
 from gobotany.site import models as site_models
 from gobotany.site.templatetags import gobotany_tags
 
@@ -88,7 +89,7 @@ def _setup_sample_data():
     user = User.objects.create_user(TEST_USERNAME, TEST_EMAIL,
         TEST_PASSWORD)
     # Add the test user to the "agreed to terms" group, so tests can
-    # run as if the user already accepted the PlantShare Terms.
+    # run as if the user already accepted the Share section terms.
     group.user_set.add(user)
 
     # For a sighting, a timezone-aware date-time is required.
@@ -132,7 +133,7 @@ def _setup_sample_data():
     p.save()
 
 
-# Tests for PlantShare plant name picker API call
+# Tests for the Share section plant name picker API call
 
 class PlantNameSuggestionsTests(TestCase):
     MAX_NAMES = 20
@@ -246,12 +247,13 @@ class UrlFilterTests(TestCase):
     def test_url_filter_sighting(self):
         obj = plantshare_models.Sighting.objects.first()
         url = gobotany_tags.url(obj)
-        self.assertEqual(url, '/plantshare/sightings/' + str(obj.id) + '/')
+        self.assertEqual(url, f'/{SHARE_SECTION_SLUG}/sightings/' +
+            str(obj.id) + '/')
 
     def test_url_filter_question(self):
         obj = plantshare_models.Question.objects.first()
         url = gobotany_tags.url(obj)
-        self.assertEqual(url, '/plantshare/questions/all/' + \
+        self.assertEqual(url, f'/{SHARE_SECTION_SLUG}/questions/all/' +
             str(obj.asked.year) + '/q' + str(obj.id) + '/')
 
     def test_url_filter_plain_page(self):

@@ -1,12 +1,13 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
 {% comment %}
 Currently this page is just meant to give the user an error message if
 their login attempt fails and to let them try again. The normal starting
-point for logging in is the main PlantShare page, not here.
+point for logging in is the main {% share_section_name %} page, not here.
 {% endcomment %}
 
-{% block title %}Log In: PlantShare{% endblock %}
+{% block title %}Log In: {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="log-in" class="plantshare log-in"{% endblock %}
 

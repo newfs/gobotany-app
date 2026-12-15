@@ -1,4 +1,4 @@
-/* Activate the Ask the Botanist section on either the PlantShare main
+/* Activate the Ask the Botanist section on either the Share section main
  * page or the Ask the Botanist page. */
 
 define([
@@ -25,8 +25,15 @@ define([
 
         function remove_thumbnail(id, $frame) {
             console.log('Remove thumbnail ' + id);
-            
-            var rejectUrl = '/plantshare/api/image-reject/' + id;
+
+            let pathBase = '';
+            let urlPath = window.location.pathname.split("/");
+            if (urlPath && urlPath.length > 0) {
+                pathBase = urlPath[1];
+            }
+            let shareBase = '/' + pathBase;
+
+            var rejectUrl = shareBase + '/api/image-reject/' + id;
             $.ajax(rejectUrl).done(function(data) {
                 if(data.success) {
                     $('#sighting-photos').find('input[value=' + id +
@@ -64,7 +71,7 @@ define([
             console.log('Error: ' + error_info);
         };
 
-        $('.delete-link a').live('click', function() {
+        $('.delete-link a').live('click', function () {
             $this = $(this);
             console.log('Remove image');
             $frame = $('.thumb-gallery .thumb-frame').has($this);

@@ -1,3 +1,4 @@
+{% load plantshare_tags %}
     <h1>Contact Us</h1>
 
     <p>Would you like to:</p>
@@ -13,8 +14,8 @@
         <a class="email">gobotany [at] nativeplanttrust [dot] org</a>.</p>
         
     <p>If you have a plant identification question, please log in to
-        <a href="{% url 'ps-main' %}">PlantShare</a> and use
-        its <a href="{% url 'ps-questions' %}">Ask the Botanist</a>
+        <a href="{% url 'ps-main' %}">{% share_section_full_name %}</a>
+        and use its <a href="{% url 'ps-questions' %}">Ask the Botanist</a>
         feature.</a></p>
         
     <p><b>We can only give authoritative answers regarding wild New England plants.</b></p>

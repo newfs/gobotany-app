@@ -31,6 +31,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from gobotany.settings import SHARE_SECTION_FULL_NAME, SHARE_SECTION_SLUG
+
 class FunctionalTestCase(TestCase):
 
     @classmethod
@@ -169,12 +171,13 @@ class NavigationFunctionalTests(FunctionalTestCase):
 
     def test_header_plantshare_item_highlighted(self):
         self.assertTrue(
-            self._is_nav_item_highlighted('/plantshare/',
+            self._is_nav_item_highlighted(f'/{SHARE_SECTION_SLUG}/',
                 'header li.plantshare::after'))
 
     def test_header_plantshare_item_highlighted_within_section(self):
         self.assertTrue(
-            self._is_nav_item_highlighted('/plantshare/accounts/register/',
+            self._is_nav_item_highlighted(
+                f'/{SHARE_SECTION_SLUG}/accounts/register/',
                 'header li.plantshare::after'))
 
     def test_header_full_key_item_highlighted(self):
@@ -2400,7 +2403,7 @@ class NavigationFunctionalTests(FunctionalTestCase):
         self.assertTrue(item.get_attribute('href'))
 
     def test_header_plantshare_item_is_unlinked(self):
-        self.get('/plantshare/')
+        self.get(f'/{SHARE_SECTION_SLUG}/')
         item = self.css1('nav li.plantshare a')
         self.assertFalse(item.get_attribute('href'))
 
@@ -2458,8 +2461,8 @@ class NavigationFunctionalTests(FunctionalTestCase):
             'Woody plants: Is your plant in one of these subgroups?')
 
     def test_main_heading_plantshare(self):
-        self.get('/plantshare/')
-        self.assertEqual(self.css1('h1').text, 'PlantShare')
+        self.get(f'/{SHARE_SECTION_SLUG}/')
+        self.assertEqual(self.css1('h1').text, f'{SHARE_SECTION_FULL_NAME}')
 
     def test_main_heading_full_key(self):
         self.get('/full/')
@@ -2511,7 +2514,7 @@ class NavigationFunctionalTests(FunctionalTestCase):
         self.assertTrue(item.get_attribute('href'))
 
     def test_footer_plantshare_item_is_unlinked(self):
-        self.get('/plantshare/')
+        self.get(f'/{SHARE_SECTION_SLUG}/')
         item = self.css1('footer li.plantshare a')
         self.assertFalse(item.get_attribute('href'))
 
@@ -2814,11 +2817,11 @@ class SpeciesListFunctionalTests(FunctionalTestCase):
 class PlantShareFunctionalTests(FunctionalTestCase):
 
     def test_main_plantshare_page_appears(self):
-        page = self.get('/plantshare/')
+        page = self.get(f'/{SHARE_SECTION_SLUG}/')
         heading = self.css1('h1').text
-        self.assertEqual('PlantShare', heading)
+        self.assertEqual(f'{SHARE_SECTION_FULL_NAME}', heading)
 
     def test_forgot_password_page_appears(self):
-        page = self.get('/plantshare/accounts/password/reset/')
+        page = self.get(f'/{SHARE_SECTION_SLUG}/accounts/password/reset/')
         heading = self.css1('h1').text
         self.assertEqual('Forgot Password', heading)

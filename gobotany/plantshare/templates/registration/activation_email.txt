@@ -1,4 +1,5 @@
-Thank you for signing up for PlantShare on the Go Botany site!
+{% load plantshare_tags %}
+Thank you for signing up for {% share_section_name %} on the Go Botany site!
 
 Please click the following link to activate your account:
 

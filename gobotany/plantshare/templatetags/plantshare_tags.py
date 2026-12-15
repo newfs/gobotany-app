@@ -1,9 +1,18 @@
 from django import template
 from django.core.exceptions import ObjectDoesNotExist
 
+from gobotany import settings
 from gobotany.plantshare import models
 
 register = template.Library()
+
+@register.simple_tag()
+def share_section_full_name():
+    return settings.SHARE_SECTION_FULL_NAME
+
+@register.simple_tag()
+def share_section_name():
+    return settings.SHARE_SECTION_NAME
 
 def _get_user_profile(user):
     user_profile = None

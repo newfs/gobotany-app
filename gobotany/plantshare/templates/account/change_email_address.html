@@ -1,6 +1,7 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
-{% block title %}Change Email Address: PlantShare{% endblock %}
+{% block title %}Change Email Address: {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="change-email-address"
     class="plantshare change-email-address"{% endblock %}

@@ -1,13 +1,16 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
-{% block title %}Activation Complete: PlantShare{% endblock %}
+{% block title %}Activation Complete:
+    {% share_section_name %}{% endblock %}
 
-{% block body_attributes %}id="activation_complete" class="plantshare activation_complete"{% endblock %}
+{% block body_attributes %}id="activation_complete"
+    class="plantshare activation_complete"{% endblock %}
 
 {% block main_content %}
 <h1>Activation Complete</h1>
 
-<p>Your PlantShare account is now active. Welcome!</p>
+<p>Your {% share_section_name %} account is now active. Welcome!</p>
 
 {% include "_login_box.html" %}
 

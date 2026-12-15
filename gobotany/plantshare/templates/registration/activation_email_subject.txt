@@ -1,1 +1,2 @@
-Go Botany: Activate your PlantShare account
+{% load plantshare_tags %}
+Go Botany: Activate your {% share_section_name %} account

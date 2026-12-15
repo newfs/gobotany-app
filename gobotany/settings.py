@@ -2,6 +2,8 @@ import urllib.parse
 import os
 import sys
 
+from django.utils.text import slugify
+
 try:
     import debug_toolbar
 except:
@@ -74,6 +76,13 @@ if 'test' in sys.argv:
     DATABASES = {'default': TEST_DATABASE}
 else:
     DATABASES = {'default': REAL_DATABASE}
+
+# Name of the Share section:
+SHARE_SECTION_NAME = 'Community'   # short name
+# A full name is used for situations where the section name could use
+# additional context to clarify.
+SHARE_SECTION_FULL_NAME = f'Go Botany {SHARE_SECTION_NAME}'
+SHARE_SECTION_SLUG = slugify(SHARE_SECTION_NAME)   # for URL paths
 
 # Are we running in production, where we are free to cache things and in
 # general to do things that would annoy a developer making quick changes
@@ -254,14 +263,14 @@ if 'WEBSOLR_URL' in os.environ:
     HAYSTACK_CONNECTIONS['default']['URL'] = os.environ['WEBSOLR_URL']
 
 # For django-facebook-connect
-FACEBOOK_LOGIN_REDIRECT = '/plantshare/'
+FACEBOOK_LOGIN_REDIRECT = f'/{SHARE_SECTION_SLUG}/'
 FACEBOOK_SCOPE = 'email'
 FACEBOOK_APP_ID = os.environ.get('FACEBOOK_APP_ID', '')
 FACEBOOK_APP_SECRET = os.environ.get('FACEBOOK_APP_SECRET', '')
 
 # For django-registration
 ACCOUNT_ACTIVATION_DAYS = 7
-LOGIN_URL = '/plantshare/accounts/login/'
+LOGIN_URL = f'/{SHARE_SECTION_SLUG}/accounts/login/'
 # To test with this, start a local test email server as follows:
 # python -m smtpd -n -c DebuggingServer localhost:1025
 EMAIL_HOST = os.environ.get('EMAIL_HOST', '')
@@ -368,9 +377,9 @@ if IN_PRODUCTION:
 	else:
 		SITE_ID = SITES['PROD']
 
-# Name of the Group to which PlantShare users belong once they have
-# agreed to the PlantShare Terms of Agreement.
-AGREED_TO_TERMS_GROUP = 'Agreed to PlantShare Terms'
+# Name of the Group to which Share section users belong once they have
+# agreed to the Share section Terms of Agreement.
+AGREED_TO_TERMS_GROUP = 'Agreed to Terms'
 
 ADMINS = (
     #('Go Botany Dev', 'gobotanydev@nativeplanttrust.org'),

@@ -1,5 +1,6 @@
+{% load plantshare_tags %}
 {% load i18n %}{% blocktrans %}You were sent this message because you asked to change your email
-address for PlantShare on the Go Botany site.
+address for {% share_section_name %} on the Go Botany site.
 
 To confirm this address is correct, please go to:
 

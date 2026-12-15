@@ -42,9 +42,9 @@ SIGHTING_SHORT_DATE_YEAR_FORMAT = '%e %b %Y'
 SIGHTING_DAY_DATE_FORMAT = '%A, ' + SIGHTING_DATE_FORMAT
 
 
-# Function and decorator for determining if a logged-in PlantShare user
-# has accepted the PlantShare Terms of Agreement and therefore can use
-# the PlantShare section of the site with member priveleges.
+# Function and decorator for determining if a logged-in Share section user
+# has accepted the Share section Terms of Agreement and therefore can use
+# the Share section of the site with member privileges.
 
 def logged_in_user_agreed_to_terms(user):
     if user and user.is_authenticated:
@@ -58,9 +58,9 @@ def logged_in_user_agreed_to_terms(user):
 # @login_required decorator. That is, if login is required for a view,
 # acceptance of the Terms of Agreement is required too.
 # However, this decorator can be used without login being required, such
-# as is the case for any PlantShare pages that do show some content
-# without requiring a logged-in PlantShare user (such as the PlantShare
-# main page, etc.).
+# as is the case for any Share section pages that do show some content
+# without requiring a logged-in Share section user (such as the Share
+# section main page, etc.).
 def terms_agreed_on_login(function=None):
     decorator = user_passes_test(logged_in_user_agreed_to_terms,
         login_url=reverse_lazy('ps-terms-of-agreement'))
@@ -169,7 +169,7 @@ def _get_recent_sightings(request, profile):
 
 @terms_agreed_on_login
 def plantshare_view(request):
-    """View for the main PlantShare page."""
+    """View for the main Share section page."""
     upload_photo_form = ScreenedImageForm(initial={
         'image_type': 'QUESTION'
     })

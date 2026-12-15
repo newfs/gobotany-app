@@ -1,3 +1,4 @@
+{% load plantshare_tags %}
     <h1>Terms of Use</h1>
     
     <ol class="terms">
@@ -248,13 +249,15 @@
     
             <p>Personal Information is voluntarily supplied by you 
                 when you register and submit data to the <a 
-                href="{% url 'ps-main' %}">PlantShare</a> sector 
-                of the Site. By registering at PlantShare, you allow us to 
+                href="{% url 'ps-main' %}">{% share_section_name %}</a>
+                sector of the Site. By registering at
+                {% share_section_full_name %}, you allow us to 
                 associate your plant observations with a unique identifier 
                 (login name or your name), so that you can track your 
                 personal observations (e.g., checklists and customized 
                 maps). Profile Information allows us to gain a better 
-                understanding of the PlantShare participants and Go Botany 
+                understanding of the {% share_section_full_name %}
+                participants and Go Botany 
                 visitors and to determine how best to improve the web site 
                 for Go Botany users.</p>
             
@@ -264,27 +267,30 @@
                 your affinity group, or the web), so please be aware that 
                 your observations of species and their locations plus an 
                 supporting information you provide, may be available to 
-                other PlantShare users.</p>
+                other {% share_section_full_name %} users.</p>
                 
             <p>Plant observations are the most important pieces of 
                 information that we collect. Details of a plant sighting 
                 and its associated location (species, numbers, etc.) are 
                 available only to the users designated by you as a 
-                PlantShare member, which you choose upon uploading a 
-                sighting to the Site.  Only information pertaining to 
+                {% share_section_full_name %} member, which you choose upon
+                uploading a sighting to the Site. Only information pertaining to 
                 plant observations is available to your selected users; 
                 no personal contact information is ever made public.</p>
             
             <p>Cookies are pieces of data that we store on your 
-                computer to tie your information to the PlantShare 
+                computer to tie your information to the
+                {% share_section_full_name %} 
                 program. Cookies allow you to store your login 
                 information, so that you will not be required to log 
-                in each time you visit the PlantShare web site.</p>
+                in each time you visit the {% share_section_full_name %}
+                web site.</p>
                 
             <p>Internet browsers allow you to determine whether 
                 or not to accept cookies (check under the preferences 
                 or options in the browser menu). If you decide not to 
-                accept cookies, you can still use the PlantShare site, 
+                accept cookies, you can still use the
+                {% share_section_full_name %} site, 
                 but you will need to re-enter login information each 
                 time you visit.</p>
 

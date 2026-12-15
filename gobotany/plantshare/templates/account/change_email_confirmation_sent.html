@@ -1,7 +1,8 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
 {% block title %}Change Email Address: Confirmation Sent:
-    PlantShare{% endblock %}
+    {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="change-email-sent-confirmation"
     class="plantshare change-mail-sent-confirmation"{% endblock %}

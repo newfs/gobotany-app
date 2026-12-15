@@ -3,7 +3,7 @@ from django.urls import include, path, re_path
 from gobotany.plantshare import views
 
 urlpatterns = [
-    # PlantShare main page
+    # Share section main page
     path('', views.plantshare_view, name='ps-main'),
 
     # Normal registration login

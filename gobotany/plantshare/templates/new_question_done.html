@@ -1,6 +1,7 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
+{% load plantshare_tags %}
 
-{% block title %}Question Submitted: PlantShare{% endblock %}
+{% block title %}Question Submitted: {% share_section_name %}{% endblock %}
 
 {% block body_attributes %}id="new-question-done" class="plantshare new-question-done"{% endblock %}
 

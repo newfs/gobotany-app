@@ -1,8 +1,9 @@
 {% extends "gobotany/_page_free_sidebar.html" %}
-
+{% load plantshare_tags %}
 {% load simplekey_extras %}
 
-{% block title %}Questions and Answers: {{ year }}: PlantShare{% endblock %}
+{% block title %}Questions and Answers: {{ year }}:
+    {% share_section_name %}{% endblock %}
 
 {% block js_require %}
     require([
