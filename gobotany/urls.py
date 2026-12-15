@@ -5,6 +5,7 @@ from django.urls import include, path, re_path
 from django.views import static
 
 from gobotany.core.admin import DistributionAdmin
+from gobotany.settings import SHARE_SECTION_SLUG
 
 handler404 = 'django.views.defaults.page_not_found'
 handler500 = 'django.views.defaults.server_error'
@@ -29,7 +30,8 @@ urlpatterns += [
     path('dkey/', include('gobotany.dkey.urls')),
     path('edit/', include('gobotany.editor.urls')),
     path('plantoftheday/', include('gobotany.plantoftheday.urls')),
-    path('plantshare/', include('gobotany.plantshare.urls')),
+    path(f'{SHARE_SECTION_SLUG}/', include('gobotany.plantshare.urls')),
+    path('plantshare/', include('gobotany.plantshare.redirects')),
     path('tinymce/', include('tinymce.urls')),
     path('', include('gobotany.search.urls')),
     path('', include('gobotany.site.urls')),

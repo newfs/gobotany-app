@@ -241,13 +241,13 @@ class PlantShareTests(TestCase):
     def test_signup_page_title(self):
         page_title = self._page_title(self.SIGNUP_FORM_URL)
         self.assertTrue(page_title.find(
-            'Sign Up for {SHARE_SECTION_NAME}:') > -1)
+            f'Sign Up for {SHARE_SECTION_NAME}:') > -1)
         self.assertTrue(page_title.find('Go Botany') > -1)
 
     def test_signup_page_main_heading(self):
         page_heading = self._page_heading(self.SIGNUP_FORM_URL)
         self.assertTrue(page_heading.find(
-            'Sign Up for {SHARE_SECTION_NAME}') > -1)
+            f'Sign Up for {SHARE_SECTION_NAME}') > -1)
 
     def test_signup_page_has_plantshare_nav_item(self):
         response = self._get_plantshare(self.SIGNUP_FORM_URL)
