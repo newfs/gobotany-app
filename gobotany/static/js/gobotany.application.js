@@ -18541,7 +18541,7 @@ define('plantshare/upload_modal',[
     return obj;
 });
 
-/* Activate the Ask the Botanist section on either the PlantShare main
+/* Activate the Ask the Botanist section on either the Share section main
  * page or the Ask the Botanist page. */
 
 define('plantshare/ask_the_botanist',[
@@ -18568,8 +18568,15 @@ define('plantshare/ask_the_botanist',[
 
         function remove_thumbnail(id, $frame) {
             console.log('Remove thumbnail ' + id);
-            
-            var rejectUrl = '/plantshare/api/image-reject/' + id;
+
+            let pathBase = '';
+            let urlPath = window.location.pathname.split("/");
+            if (urlPath && urlPath.length > 0) {
+                pathBase = urlPath[1];
+            }
+            let shareBase = '/' + pathBase;
+
+            var rejectUrl = shareBase + '/api/image-reject/' + id;
             $.ajax(rejectUrl).done(function(data) {
                 if(data.success) {
                     $('#sighting-photos').find('input[value=' + id +
@@ -18607,7 +18614,7 @@ define('plantshare/ask_the_botanist',[
             console.log('Error: ' + error_info);
         };
 
-        $('.delete-link a').live('click', function() {
+        $('.delete-link a').live('click', function () {
             $this = $(this);
             console.log('Remove image');
             $frame = $('.thumb-gallery .thumb-frame').has($this);
@@ -19245,7 +19252,7 @@ define('plantshare/your_profile',[
 
 });
 
-/* Map for plant sightings in PlantShare.
+/* Map for plant sightings in the Share section.
  *
  * Note:
  * The map requires that this be set up at onload, not at jQuery ready. */
@@ -19262,6 +19269,14 @@ define('plantshare/sightings_map',[
 
         this.cookie_names = cookie_names;
         this.MAX_INFO_DESC_LENGTH = 70;
+
+        // Save the base of the Share section URL paths
+        let pathBase = '';
+        let urlPath = window.location.pathname.split("/");
+        if (urlPath && urlPath.length > 0) {
+            pathBase = urlPath[1];
+        }
+        this.shareBase = '/' + pathBase;
 
         return this;
     };
@@ -19318,8 +19333,8 @@ define('plantshare/sightings_map',[
             }
             html += description;
         }
-        var more_link = ' <a href="/plantshare/sightings/' + sighting.id +
-            '/">more</a>'; 
+        var more_link = ' <a href="' + this.shareBase + '/sightings/' +
+            sighting.id + '/">more</a>'; 
         if (sighting.id !== undefined) {
             if (sighting.description.length > 0) {
                 html += more_link;
@@ -19345,7 +19360,7 @@ define('plantshare/sightings_map',[
 
     SightingsMap.prototype.show_sightings = function (plant_name) {
         // Get sightings data from the server and show them on the map.
-        var url = '/plantshare/api/sightings/'
+        var url = this.shareBase + '/api/sightings/'
 
         // If the plant_name is undefined or null, will leave off the
         // plant parameter and show recent sightings. If the plant name
@@ -19402,7 +19417,8 @@ define('plantshare/sightings_map',[
     SightingsMap.prototype.show_sighting = function (sighting_id,
             cookie_names) {
         // Show a single recent sighting on the map.
-        var url = '/plantshare/api/sightings/?id=' + sighting_id;
+        var url = this.shareBase + '/api/sightings/?id=' + sighting_id;
+
         $.ajax({
             url: url,
             context: this
