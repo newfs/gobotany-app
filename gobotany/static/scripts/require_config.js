@@ -5,7 +5,7 @@ requirejs.config({
         'dkey': 'dkey',
         'lib': 'lib',
         'mapping': 'mapping',
-        'markerclusterer': 'lib/markerclusterer_compiled',
+        'markerclusterer': 'lib/googlemaps.markerclustererplus.1.2.10.dist.index.min',
         'plantpreview': 'plantpreview',
         'plantshare': 'plantshare',
         'simplekey': 'simplekey',
