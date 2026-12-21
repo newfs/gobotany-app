@@ -103,24 +103,31 @@ define([
             var BASE = '//';   // base for protocol-relative URL
             var host = location.host;
             var sizes = [53, 56, 66, 78, 90];
+            // Position of label is defined by anchorText [y, x].
+            // The size that one normally sees appears to be the second size.
             var mc_options = {
                 styles: [{
+                    anchorText: [21, 0],
                     height: sizes[0],
                     url: BASE + host + '/static/images/icons/m1.png',
                     width: sizes[0]
                 }, {
+                    anchorText: [22, 0],
                     height: sizes[1],
                     url: BASE + host + '/static/images/icons/m2.png',
                     width: sizes[1]
                 }, {
+                    anchorText: [27, 0],
                     height: sizes[2],
                     url: BASE + host + '/static/images/icons/m3.png',
                     width: sizes[2]
                 }, {
+                    anchorText: [31, 0],
                     height: sizes[3],
                     url: BASE + host + '/static/images/icons/m4.png',
                     width: sizes[3]
                 }, {
+                    anchorText: [36, 0],
                     height: sizes[4],
                     url: BASE + host + '/static/images/icons/m5.png',
                     width: sizes[4]
